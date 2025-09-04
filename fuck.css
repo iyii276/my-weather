@@ -1,0 +1,165 @@
+  
+    /* ---- Reset / base ---- */
+    *, *::before, *::after { 
+        box-sizing: border-box;
+     }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui,Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: #f7fafc;
+      line-height: 1.6;
+      background: #0b132b; /* fallback in case video doesn't load */
+      background-image: url(make\ a\ photo\ of\ skys.png);
+    }
+
+    /* ---- Fullscreen background video ---- */
+    .bg-video {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      object-fit: cover; /* maintain aspect, cover the screen */
+      z-index: -2; /* behind everything */
+      filter: saturate(110%);
+    }
+
+    /* ---- Dark overlay for readability ---- */
+    .scrim {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.45) 30%, rgba(0,0,0,0.55) 100%),
+        radial-gradient(1200px 600px at 50% -200px, rgba(0,0,0,0.45), rgba(0,0,0,0));
+      pointer-events: none;
+      backdrop-filter: blur(1px);
+    }
+
+    /* ---- Layout ---- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      padding: 16px 24px;
+      display: flex; gap: 16px;
+      align-items: center; 
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand {
+      font-weight: 700; 
+      letter-spacing: 0.4px; 
+      font-size: 18px;
+      text-transform: uppercase;
+    }
+    .brand a { 
+        color: #fff; 
+        text-decoration: none; 
+    }
+    nav a {
+      color: #e2e8f0; 
+      text-decoration: none; 
+      margin-left: 14px;
+      padding: 6px 10px; 
+      border-radius: 999px; 
+      transition: background 0.2s ease;
+    }
+    nav a:hover { 
+        background: rgba(255,255,255,0.12); 
+    }
+
+    main {
+        display: grid; 
+        place-items: center; 
+        min-height: calc(100vh - 72px); 
+        padding: 32px 16px; 
+    }
+
+    .card {
+      width: min(100%, 980px);
+      background: rgba(17, 25, 40, 0.55);
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      border-radius: 20px;
+      padding: clamp(20px, 2.4vw, 36px);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      margin: 0 0 8px; 
+      font-size: clamp(28px, 4vw, 44px); 
+      line-height: 1.2;
+    }
+    .subtitle { 
+        color: #cbd5e1; 
+        margin: 0 0 24px; 
+        font-size: clamp(14px, 1.6vw, 18px); 
+    }
+
+    .grid {
+      display: grid; gap: 18px; 
+      margin-top: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    nav{
+        z-index: 1;
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.06);
+      padding: 16px; border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .panel h3 { 
+        margin: 0 0 6px; 
+        font-size: 16px; 
+        letter-spacing: .3px; 
+        text-transform: uppercase;
+        color: #e2e8f0; 
+    }
+    .panel p { 
+        margin: 0; 
+        color: #dbeafe; 
+    }
+
+    .cta-row { 
+        display: flex; 
+        gap: 12px; 
+        flex-wrap: wrap; 
+        margin-top: 20px; 
+    }
+    .btn {
+      display: inline-flex; 
+      align-items: center; 
+      gap: 8px;
+      padding: 10px 16px; 
+      border-radius: 999px; 
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.1);
+      color: #fff; 
+      text-decoration: none; 
+      font-weight: 600;
+      transition: transform .08s ease, background .2s ease;
+    }
+    .btn:hover { 
+        background: rgba(255,255,255,0.18); 
+        transform: translateY(-1px); 
+    }
+
+    footer {
+      padding: 16px 24px; 
+      text-align: center; 
+      color: #cbd5e1; 
+      font-size: 14px;
+      background: rgba(0, 0, 0, 0.25); 
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Small helper for very small screens */
+    @media (max-width: 380px) {
+      nav { display:none; }
+    }
+  

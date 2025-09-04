@@ -1,0 +1,172 @@
+*{
+    margin: 0;
+    box-sizing: border-box;
+    padding: 0;
+}
+:root{
+    --bg-color: black;
+    --text-color: white;
+}
+#options_choice{
+    position: relative;
+}
+body{
+    background-image: url('make\ a\ photo\ of\ skys.png');
+    background-size: cover;
+    background-position: left;
+    min-height: 100vh;
+    background-repeat: no-repeat;
+}
+#bot_button{
+    border-radius: 100%;
+    width: 7vh;
+    height: 7vh;
+    right: 0;
+    top: 50vh;
+    position: absolute;
+}
+form{
+    align-items: center;
+    gap: 4%;
+    width: fit-content;
+    display: flex;
+    background: none;
+}
+nav form button{
+    background: rgb(7, 7, 7,0.8);
+    color: white;
+    backdrop-filter: blur(10px);
+    width: 4vh;
+    height: 4vh;
+    border: none;
+    border-radius: 100%;
+}
+nav{
+    display: flex;
+    width: 100%;
+    justify-content: space-around;
+    background: rgb(251, 248, 248,0.2);
+    height: 7vh;
+    backdrop-filter: blur(10px);
+    align-items: center;
+}
+nav p{
+    font-family: helvetica;
+}
+ul{
+    display: flex;
+    gap: 7vh;
+    width: 30vh;
+    background: none;
+    align-items: center;
+
+}
+nav ul li{
+    display: inline-block;
+    font-size: 15px;
+    cursor: pointer;
+    position: relative;
+    font-family: helvetica;
+    color: white;
+    font-weight: 100;
+    transition: all 0.5s;
+}
+nav ul li::before{
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  transform: scale(0);
+  transform-origin: right;
+  transition: transform 0.5s ease-in-out;
+  background: linear-gradient(to right, #ddd,#151414);
+}
+nav ul li:hover::before{
+  transform: scaleX(1);
+  transform-origin: left;
+}
+nav input{
+    width: 30vh;
+    border-radius: 14px;
+    padding: 2%;
+    border: 1px solid black;
+    height: 4vh;
+    background: rgb(248, 247, 247,0.02);
+    backdrop-filter: blur(10px);
+}
+.mai_body h1{
+    font-family: helvetica;
+    text-align: center;
+    font-size: 7vh;
+    font-weight: 100;
+    color: white;
+    width: fit-content;
+    display: grid;
+    background: rgb(251, 248, 248,0.2);
+    grid-template-columns: 55vh;
+    backdrop-filter: blur(10px);
+    padding: 1%;
+    border-radius: 20px;
+}
+.mai_body {
+    display: flex;
+    align-items: center;
+    background: none;
+    min-height: 86vh;
+    flex-direction: column;
+    gap: 6vh;
+    justify-content: center;
+}
+.mai_body button{
+    display: flex;
+    width: fit-content;
+    gap: 3%;
+    cursor: pointer;
+    align-items: center;
+    padding-top: 1%;
+    padding-bottom: 1%;
+    padding-left: 2%;
+    border-radius: 15px;
+    border: 1px solid black;
+    background: rgb(251, 248, 248,0.2);
+    backdrop-filter: blur(10px);
+    transition: all 0.5s;
+    padding-right: 2%;
+}
+.mai_body button:hover{
+    background: rgba(181, 180, 180, 0.2);
+    backdrop-filter: blur(5px);
+    transform: scale(0.97);
+}
+.foot_foot{
+    cursor: grab;
+    background: rgb(251, 248, 248,0.2);
+    height: 7vh;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    gap: 10%;
+    align-items: center;
+}
+#burger_burger{
+    display: none;
+    position: relative;
+}
+@media screen and (max-width:780px){
+    *{
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+    #burger_burger{
+        display: block;
+    }
+    ul{
+        display: none;
+    }
+    #form_form{
+        display: none;
+    }
+}
